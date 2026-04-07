@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Sản phẩm - Ecommerce</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="home2.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-fire logo1"></i> Ecommerce
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item"><i class="fa-solid fa-house"></i> Thống kê</a>
+                <a href="home.html" class="menu-item"><i class="fa-solid fa-list"></i> Danh mục</a>
+                <a href="home2.html" class="menu-item active"><i class="fa-solid fa-box"></i> Sản phẩm</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="user-profile">
+                    <i class="fa-regular fa-bell"></i>
+                    <img src="https://i.pravatar.cc/150?img=68" alt="Admin" class="avatar">
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="page-header">
+                    <h2>Sản phẩm</h2>
+                    <button class="btn-primary" onclick="toggleModal('productModal')">
+                        Thêm mới sản phẩm
+                    </button>
+                </div>
+
+                <div class="filter-bar">
+                    <select class="filter-select">
+                        <option>Lọc theo danh mục</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Lọc theo trạng thái</option>
+                    </select>
+                    <div class="search-box">
+                        <input type="text" placeholder="Tìm kiếm sản phẩm theo tên">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã sản phẩm</th>
+                            <th>Tên sản phẩm <i class="fa-solid fa-arrow-down"></i></th>
+                            <th>Giá <i class="fa-solid fa-arrow-down"></i></th>
+                            <th>Số lượng</th>
+                            <th>Giảm giá</th>
+                            <th>Trạng thái</th>
+                            <th>Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SP001</td>
+                            <td>Iphone 12 Pro</td>
+                            <td>12.000.000 đ</td>
+                            <td>10</td>
+                            <td>0%</td>
+                            <td><span class="badge success">Đang hoạt động</span></td>
+                            <td class="actions">
+                                <i class="fa-solid fa-trash-can delete"></i>
+                                <i class="fa-solid fa-pencil edit"></i>
+                            </td>
+                        </tr>
+                        </tbody>
+                </table>
+
+                <div class="pagination">
+                    <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="page-btn">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn active">3</button>
+                    <span>...</span>
+                    <button class="page-btn">20</button>
+                    <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-card large">
+            <div class="modal-header">
+                <h3>Thêm mới sản phẩm</h3>
+                <i class="fa-solid fa-xmark close" onclick="toggleModal('productModal')"></i>
+            </div>
+            <div class="modal-body">
+                <div class="input-row">
+                    <div class="input-group error"> <label>Mã sản phẩm <span>*</span></label>
+                        <input type="text" placeholder="Nhập mã">
+                        <small class="error-msg">Mã sản phẩm không được để trống</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Tên sản phẩm <span>*</span></label>
+                        <input type="text" placeholder="Nhập tên">
+                    </div>
+                </div>
+                </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="toggleModal('productModal')">Hủy</button>
+                <button class="btn-primary">Thêm</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    </script>
+</body>
+</html>

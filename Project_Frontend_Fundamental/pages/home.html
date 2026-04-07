@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Danh mục - Ecommerce</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-fire"></i> Ecommerce
+            </div>
+            <nav class="menu">
+                <a href="#"><i class="fa-solid fa-house"></i> Thống kê</a>
+                <a href="home.html" class="active"><i class="fa-solid fa-list"></i> Danh mục</a>
+                <a href="home2.html"><i class="fa-solid fa-box"></i> Sản phẩm</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-right">
+                    <i class="fa-regular fa-bell"></i>
+                    <img src="https://via.placeholder.com/40" alt="User Avatar" class="avatar">
+                </div>
+            </header>
+
+            <section class="content">
+                <div class="content-header">
+                    <h2>Danh mục</h2>
+                    <button class="btn-add" onclick="openModal()">Thêm mới danh mục</button>
+                </div>
+
+                <div class="filter-bar">
+                    <select class="status-select">
+                        <option>Đang hoạt động</option>
+                        <option>Ngừng hoạt động</option>
+                    </select>
+                    <div class="search-box">
+                        <input type="text" placeholder="Tìm kiếm danh mục theo tên">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã danh mục <i class="fa-solid fa-arrow-down"></i></th>
+                            <th>Tên danh mục <i class="fa-solid fa-arrow-down"></i></th>
+                            <th>Trạng thái</th>
+                            <th>Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>DM001</td>
+                            <td>Quần áo</td>
+                            <td><span class="status active">Đang hoạt động</span></td>
+                            <td class="actions">
+                                <i class="fa-solid fa-trash-can btn-delete"></i>
+                                <i class="fa-solid fa-pencil btn-edit"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>DM002</td>
+                            <td>Kính mắt</td>
+                            <td><span class="status inactive">Ngừng hoạt động</span></td>
+                            <td class="actions">
+                                <i class="fa-solid fa-trash-can btn-delete"></i>
+                                <i class="fa-solid fa-pencil btn-edit"></i>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="pagination">
+                    <button><i class="fa-solid fa-arrow-left"></i></button>
+                    <button>1</button>
+                    <button>2</button>
+                    <button class="page-active">3</button>
+                    <button>4</button>
+                    <button>5</button>
+                    <span>...</span>
+                    <button>20</button>
+                    <button><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="categoryModal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Thêm mới danh mục</h3>
+                <span class="close-icon" onclick="closeModal()">&times;</span>
+            </div>
+
+            <form id="categoryForm" class="modal-body">
+                <div class="input-group">
+                    <label>Mã danh mục <span class="required">*</span></label>
+                    <input type="text" id="maDM">
+                    <span id="maDMError" class="error-message">Mã danh mục không được để trống</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Tên danh mục <span class="required">*</span></label>
+                    <input type="text" id="tenDM">
+                    <span id="tenDMError" class="error-message">Tên danh mục không được để trống</span>
+                </div>
+
+                <div class="radio-group">
+                    <label class="group-label">Trạng thái</label>
+                    <div class="radio-options">
+                        <label class="radio-item">
+                            <input type="radio" name="status" value="active" checked>
+                            <span>Đang hoạt động</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="status" value="inactive">
+                            <span>Ngừng hoạt động</span>
+                        </label>
+                    </div>
+                </div>
+            </form>
+
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal()">Hủy</button>
+                <button class="btn-confirm" onclick="handleSubmit()">Thêm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
